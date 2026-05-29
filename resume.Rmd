@@ -27,7 +27,8 @@ tribble(
   "Bachelor of Science in Microbiology with a Minor in Chemistry", "2008-2012", "Oregon State University", "Corvallis, Oregon, United States",
   "Bachelor of Science in Botany", "2008-2012", "Oregon State University", "Corvallis, Oregon, United States", 
   "PhD in Molecular and Cellular Biology", "2012-2020", "Oregon State University", "Corvallis, Oregon, United States",
-) %>% 
+) %>%
+  arrange(!endsWith(as.character(Year), 'current'), desc(sub(Year, pattern = '([0-9]+-)?(.+)', replacement = '\\2'))) %>%
   detailed_entries(Degree, Year, Institution, Where)
 ```
 
@@ -42,6 +43,7 @@ tribble(
   "Graduate research assistant", "2012-2020", "Oregon State University", "Corvallis, Oregon, United States",
   "Postdoctoral Researcher", "2020-current", "USDA, ARS, Horticultural Crops Research Unit", "Corvallis, Oregon, United States",
 ) %>% 
+  arrange(!endsWith(as.character(Year), 'current'), desc(sub(Year, pattern = '([0-9]+-)?(.+)', replacement = '\\2'))) %>%
   detailed_entries(Job, Year, Institution, Where)
 ```
 
@@ -58,6 +60,7 @@ tribble(
   2015, "Graduate teaching assistant for Cell and Molecular Biology (BI314)", "Oregon State University",
   2017, "Graduate teaching assistant for Introduction to Biology (BI211)", "Oregon State University",
 ) %>% 
+  arrange(!endsWith(as.character(Year), 'current'), desc(sub(Year, pattern = '([0-9]+-)?(.+)', replacement = '\\2'))) %>%
   brief_entries(when = Year, what = Desc, with = Institution)
 ``` 
 
@@ -72,7 +75,8 @@ tribble(
   2019, "Analysis of microbiome data in R", "BioMove Research Training Group, Germany",
   2023, "Introduction to Nextflow", "Bioinformatics Users Group, Oregon State University",
   2024, "Nanopore sequencing workshop", "American Phytopathological Society Plant Health",
-) %>% 
+) %>%
+  arrange(!endsWith(as.character(Year), 'current'), desc(sub(Year, pattern = '([0-9]+-)?(.+)', replacement = '\\2'))) %>%
   brief_entries(when = Year, what = Desc, with = Institution)
 ``` 
 
@@ -89,6 +93,7 @@ tribble(
   2018, "Introducing the taxa package: Standard classes for taxonomic data manipulation", "rOpenSci Community Call",
   2019, "Analysis best practices and biases of metabarcoding data", "BioMove Research Training Group, Germany",
 ) %>%
+  arrange(!endsWith(as.character(Year), 'current'), desc(sub(Year, pattern = '([0-9]+-)?(.+)', replacement = '\\2'))) %>%
   brief_entries(when = Year, what = Desc, with = Institution)
 ``` 
 
@@ -101,7 +106,8 @@ tribble(
   2017, "Metacoder: an R package for visualization and manipulation of community taxonomic diversity data", "Bioinformatics Users Group, Oregon State University",
   2017, "The effects of cultivar, production system, and nursery on the composition of the rhizosphere microbiome of cultivated rhododendrons in Oregon", "American Phytopathological Society annual meeting",
   2018, "Taxa and metacoder: R packages for parsing, visualization, and manipulation of taxonomic data", "useR! conference",
-) %>% 
+) %>%
+  arrange(!endsWith(as.character(Year), 'current'), desc(sub(Year, pattern = '([0-9]+-)?(.+)', replacement = '\\2'))) %>%
   brief_entries(when = Year, what = Desc, with = Institution)
 ``` 
 
@@ -117,7 +123,7 @@ tibble(bibtype = "Article",
        journaltitle = as.character(raw_refs$journal), 
        year = as.integer(raw_refs$year)) %>%
   filter(journaltitle != "Manuscript in preparation") %>%
-  arrange(desc(year)) %>%
+  arrange(!endsWith(as.character(year), 'current'), desc(sub(year, pattern = '([0-9]+-)?(.+)', replacement = '\\2'))) %>%
   mutate(key = row_number()) %>%
   RefManageR::as.BibEntry() %>% 
   RefManageR::WriteBib(sorted_pubs_path)
@@ -140,7 +146,7 @@ tribble(
   "JavaScript library", 'Heat-tree: An interactive and embeddable phylogenetic tree viewer/editor', 'Creator and lead developer', "GitHub repository: https://github.com/grunwaldlab/heat-tree",
   "Workshop", 'Analysis of Microbiome Community Data in R', 'Creator', "Website: https://grunwaldlab.GitHub.io/metacoder_documentation",
   "Workshop", 'Reproducible Science in R', 'Co-creator', "Website: https://grunwaldlab.GitHub.io/Reproducible-science-in-R",
-) %>% 
+) %>%
   detailed_entries(when = Type, what = Desc, with = Contribution, where = URL)
 ``` 
 
@@ -156,7 +162,8 @@ tribble(
   2017, "Best lightning talk", "Spring Center for Genome Research and Biocomputing conference, Oregon State University",
   2017, "Best poster", "Microbiome Research Initiative (OMBI) Forum, Oregon State University",
   2017, "Phytobiomes journal poster award", "American Phytopathological Society annual meeting",
-) %>% 
+) %>%
+  arrange(!endsWith(as.character(Year), 'current'), desc(sub(Year, pattern = '([0-9]+-)?(.+)', replacement = '\\2'))) %>%
   brief_entries(when = Year, what = Desc, with = Institution)
 ``` 
 
@@ -172,7 +179,8 @@ tribble(
   2016, "Anita Summers travel grant", "$1,000",
   2017, "Anita Summers travel grant", "$1,000",
   2018, "rOpenSci fellowship", "$50,000",
-) %>% 
+) %>%
+  arrange(!endsWith(as.character(Year), 'current'), desc(sub(Year, pattern = '([0-9]+-)?(.+)', replacement = '\\2'))) %>%
   brief_entries(when = Year, what = Desc, with = Amount)
 ``` 
 
@@ -195,7 +203,7 @@ tribble(
   "Web design", "I have created and maintained websites and managed web servers.", 
   "2D/3D graphics", "I can effectively create and edit raster graphics (Gimp), vector graphics (Inkscape), and 3D models (Blender, Meshroom, Freecad). I am also experienced in advanced digital photography techniques, including photogrammetry, focus stacking, and the creation of HDRIs.", 
   "Field research", "I have planned, led, and helped conduct field research in natural and agricultural settings.", 
-) %>% 
+) %>%
   detailed_entries(when = Type, what = Desc, with = NA_character_, where = NA_character_)
 ```
 
@@ -210,8 +218,9 @@ tribble(
   "2020", "Planted native shrubs and trees at Powell Butte Nature Park, Portland, Oregon", "The Nature Conservancy",
   "2022", "Planted camas at Champoeg State Heritage Area, Oregon", "Institute for Applied Ecology",
   "2023", "Worked to restore alpine meadows at Mary's Peak, Oregon", "Institute for Applied Ecology",
-  "2024", "Monitored alpine meadow restoration progress at Mary's Peak, Oregon", "Institute for Applied Ecology and US Forest Service",
+  "2024-2025", "Monitored alpine meadow restoration progress at Mary's Peak, Oregon", "Institute for Applied Ecology and US Forest Service",
   "2021-current", "I serve on the editorial board of Biodiversity Data Journal as the R subject editor", "Biodiversity Data Journal",
-) %>% 
+) %>%
+  arrange(!endsWith(as.character(Year), 'current'), desc(sub(Year, pattern = '([0-9]+-)?(.+)', replacement = '\\2'))) %>%
   brief_entries(when = Year, what = Desc, with = Institution)
 ``` 
