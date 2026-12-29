@@ -1,7 +1,7 @@
 ---
 name: Zachary
 surname: S.L. Foster
-position: "Postdoctoral Researcher"
+position: "Research Associate"
 address: "Corvallis, Oregon"
 phone: +1 503 559 9772
 email: "zacharyfoster1989@gmail.com"
@@ -9,12 +9,12 @@ github: zachary-foster
 linkedin: zachary-foster-251a5777
 date: "`r format(Sys.time(), '%B %Y')`"
 output: vitae::hyndman
+headcolor: "990000"
 ---
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
 library(vitae)
-library(purrr)
 library(dplyr)
 ```
 
@@ -33,24 +33,81 @@ tribble(
 ```
 
 
-# Research Experience
+# Work Experience
 
 ```{r}
 library(tibble)
 tribble(
   ~ Job, ~ Year, ~ Institution, ~ Where,
-  "Undergraduate research assistant", "2009-2012", "Oregon State University", "Corvallis, Oregon, United States",
-  "Graduate research assistant", "2012-2020", "Oregon State University", "Corvallis, Oregon, United States",
-  "Postdoctoral Researcher", "2020-current", "USDA, ARS, Horticultural Crops Research Unit", "Corvallis, Oregon, United States",
+  "Undergraduate Research Assistant", "2009-2012", "Oregon State University", "Corvallis, Oregon, United States",
+  "Graduate Research Assistant", "2012-2020", "Oregon State University", "Corvallis, Oregon, United States",
+  "Postdoctoral Researcher", "2020-2026", "USDA, ARS, Horticultural Crops Research Unit", "Corvallis, Oregon, United States",
+  "Research Associate", "2026-current", "Oregon State University", "Corvallis, Oregon, United States",
 ) %>% 
   arrange(!endsWith(as.character(Year), 'current'), desc(sub(Year, pattern = '([0-9]+-)?(.+)', replacement = '\\2'))) %>%
   detailed_entries(Job, Year, Institution, Where)
 ```
 
 
+# Supervisory Experience
+
+I have directly supervised the following people.
+
+```{r}
+tribble(
+  ~Year, ~Desc, ~ Type,
+  "2025-current", "Claire Worthy", "Research Assistant",
+  "2023-2024", "Marina Witherell", "Undergraduate Research Assistant",
+  "2022-2023", "Mireia Roig-Paul", "Undergraduate Research Assistant",
+  "2022-2023", "Hung Phan", "Undergraduate Research Assistant",
+) %>%
+  arrange(!endsWith(as.character(Year), 'current'), desc(sub(Year, pattern = '([0-9]+-)?(.+)', replacement = '\\2'))) %>%
+  brief_entries(when = Year, what = Desc, with = Type)
+```
+
+# Skills
+
+```{r}
+tribble(
+  ~Type, ~Desc,
+  "Programming", "I specialize in R and Python software development and Nextflow workflows. I also have experience with Bash, JavaScript, HTML, CSS, Java, Groovy, Snakemake, C#, C++, Perl, and PHP. I am proficient with agentic AI development tools and can work independently of them.",
+  "Software development", "I have extensive experience creating, publishing, and maintaining software using version control (Git), parallel programming, unit testing, performance profiling, code coverage, CI/CD workflows (GitHub Actions), containerization (Docker, Singularity), and environment management (Conda, Python virtual environments). I have created specialized command-line utilities with novel algorithms and built pipelines that connect dozens of containerized tools.",
+  "Bioinformatics", "I have extensive experience analyzing next-generation sequencing data on high-performance computing clusters. I have worked with tools for metagenomics, sequence alignment, phylogenetics, genome assembly, genome annotation, variant calling, read mapping, RNA expression analysis, and hash-based sequence similarity estimation (e.g., sourmash). I use Linux daily and am comfortable administering Linux servers and evaluating new tools.",
+  "Reproducible research", "I can create fully scripted, self-contained, and version-controlled analysis workflows that generate HTML/PDF reports containing descriptions, code, statistical analyses, and publication-ready graphics.", 
+  "Molecular biology", "I have experience with high-throughput sequencing, extracting DNA from diverse sample types, quantifying DNA, running gels, conducting PCR, and culturing microorganisms.", 
+  "Communication", "I have published highly cited papers, written extensive online documentation, and presented my work to a range of conference audiences. As an open-source software maintainer, I routinely help users with varying levels of experience troubleshoot issues.",
+  "Collaboration", "As someone who specializes in computational techniques, I often collaborate with researchers with domain-specific expertise. My broad knowledge of software and statistical techniques allows me to identify suitable methods for a particular research question, create informative visualizations, and quickly adapt fully scripted analyses to feedback from collaborators.",
+  "Teaching and mentoring", "I have taught a range of subjects to people of all ages and created print and online educational resources. I have developed, organized, and led several paid full-day workshops at scientific conferences. I have also supervised and mentored undergraduate research assistants.",
+  "Web design", "I have created and maintained websites and managed web servers.", 
+  "2D/3D graphics", "I create and edit raster graphics (GIMP), vector graphics (Inkscape), and 3D models (Blender, Meshroom, FreeCAD). I also use advanced digital photography techniques, including photogrammetry, focus stacking, and HDR imaging.",
+  "Field research", "I have planned, led, and helped conduct field research in natural and agricultural settings.", 
+) %>%
+  detailed_entries(when = Type, what = Desc, with = NA_character_, where = NA_character_)
+```
+
+
+# Selected Products
+
+I create and maintain software and educational material.
+
+```{r}
+tribble(
+  ~Type, ~Desc, ~Contribution,  ~ URL,
+  "Pipeline", 'Pathogensurveillance: A population genomics pipeline for biosurveillance.', 'Creator and lead developer', "Documentation: https://nf-co.re/pathogensurveillance",
+  "R package", 'Metacoder: manipulation and visualization of metabarcoding data', 'Creator and lead developer', "GitHub repository: https://github.com/grunwaldlab/metacoder",
+  "R package", 'Taxa: classes to store and manipulate taxonomic data in R', 'Co-creator and lead developer', "GitHub repository: https://github.com/ropensci/taxa",
+  "Python package", 'Krisp: An efficient tool for finding diagnostic regions in whole genome data.', 'Co-creator and lead developer', "GitHub repository: https://github.com/grunwaldlab/krisp",
+  "JavaScript library", 'Heat-tree: An interactive and embeddable phylogenetic tree viewer/editor', 'Creator and lead developer', "GitHub repository: https://github.com/grunwaldlab/heat-tree",
+  "Workshop", 'Analysis of Microbiome Community Data in R', 'Creator', "Website: https://grunwaldlab.GitHub.io/metacoder_documentation",
+  "Workshop", 'Reproducible Science in R', 'Co-creator', "Website: https://grunwaldlab.GitHub.io/Reproducible-science-in-R",
+) %>%
+  detailed_entries(when = Type, what = Desc, with = Contribution, where = URL)
+``` 
+
+
 # Teaching
 
-I have lead and created the content for workshops given at scientific meetings and taught the lab portion of classes.
+I have developed and led workshops at scientific meetings and taught undergraduate lab sections.
 
 ### Classes
 
@@ -69,7 +126,7 @@ tribble(
 ```{r}
 tribble(
   ~Year, ~Desc, ~ Institution,
-  2016, "Reproducible research in R ", "American Phytopathological Society annual meeting",
+  2016, "Reproducible research in R", "American Phytopathological Society annual meeting",
   2018, "Analysis of microbiome data in R", "International Congress of Plant Pathology",
   2018, "Analysis of microbiome data in R", "International Phytobiomes Conference",
   2019, "Analysis of microbiome data in R", "BioMove Research Training Group, Germany",
@@ -81,9 +138,7 @@ tribble(
 ``` 
 
 
-# Selected oral presentations
-
-I have given invited and submitted talks at domestic and international scientific conferences.  
+# Selected Oral Presentations
 
 ### Invited
 
@@ -115,40 +170,15 @@ tribble(
 # Publications
 
 ```{r}
-raw_refs <- RefManageR::ReadBib('bibliography.bib')
-sorted_pubs_path <- file.path('intermediate', 'sorted_publications.bib')
-tibble(bibtype = "Article", 
-       author = map_chr(raw_refs$author, paste, collapse = ', '),
-       title = as.character(raw_refs$title),
-       journaltitle = as.character(raw_refs$journal), 
-       year = as.integer(raw_refs$year)) %>%
-  filter(journaltitle != "Manuscript in preparation") %>%
-  arrange(!endsWith(as.character(year), 'current'), desc(sub(year, pattern = '([0-9]+-)?(.+)', replacement = '\\2'))) %>%
-  mutate(key = row_number()) %>%
-  RefManageR::as.BibEntry() %>% 
-  RefManageR::WriteBib(sorted_pubs_path)
-  
+refs <- RefManageR::ReadBib("bibliography.bib")
+included <- which(!as.character(refs$journal) %in% "Manuscript in preparation")
+publication_order <- order(as.integer(refs$year[included]), decreasing = TRUE)
+sorted_pubs_path <- tempfile(fileext = ".bib")
+RefManageR::WriteBib(refs[included[publication_order]], sorted_pubs_path,
+                     biblatex = FALSE, verbose = FALSE)
+
 bibliography_entries(sorted_pubs_path)
 ```
-
-
-# Selected products
-
-I create and maintain software and educational material.
-
-```{r}
-tribble(
-  ~Type, ~Desc, ~Contribution,  ~ URL,
-  "Pipeline", 'Pathogensurveillance: A population genomics pipeline for biosurveillance.', 'Creator and lead developer', "Documentation: https://nf-co.re/pathogensurveillance",
-  "R package", 'Metacoder: manipulation and visualization of metabarcoding data', 'Creator and lead developer', "GitHub repository: https://github.com/grunwaldlab/metacoder",
-  "R package", 'Taxa: classes to store and manipulate taxonomic data in R', 'Co-creator and lead developer', "GitHub repository: https://github.com/ropensci/taxa",
-  "Python package", 'Krisp: An efficient tool for finding diagnostic regions in whole genome data.', 'Co-creator and lead developer', "GitHub repository: https://github.com/grunwaldlab/krisp",
-  "JavaScript library", 'Heat-tree: An interactive and embeddable phylogenetic tree viewer/editor', 'Creator and lead developer', "GitHub repository: https://github.com/grunwaldlab/heat-tree",
-  "Workshop", 'Analysis of Microbiome Community Data in R', 'Creator', "Website: https://grunwaldlab.GitHub.io/metacoder_documentation",
-  "Workshop", 'Reproducible Science in R', 'Co-creator', "Website: https://grunwaldlab.GitHub.io/Reproducible-science-in-R",
-) %>%
-  detailed_entries(when = Type, what = Desc, with = Contribution, where = URL)
-``` 
 
 
 # Awards
@@ -184,43 +214,6 @@ tribble(
   brief_entries(when = Year, what = Desc, with = Amount)
 ``` 
 
-
-# Skills
-
-I have diverse abilities and enjoy learning new skills.
-
-```{r}
-tribble(
-  ~Type, ~Desc,
-  "Programming", "I am an expert in R, Python, and Nextflow programming and software development. I also have experience in Bash, JavaScript, HTML, CSS, Java, Groovy, Snakemake, C#, C++, Perl, and PHP.", 
-  "Software development", "I have extensive experience creating, publishing, and maintaining software using best practices such as version control (Git), parallel programming, unit testing, performance profiling, code coverage profiling, CI/CD workflows (GitHub Actions), and containerization (Docker, Singularity, Conda). I have created specialized command line utilities with novel algorithms as well as massive pipelines connecting dozens of containerized tools.",
-  "Bioinformatics", "I have extensive experience analyzing next generation sequencing data on high-performance computing clusters. I have worked with a wide variety of tools commonly used for metabarcoding, sequence alignment, genome assembly, genome annotation, variant calling, read mapping, RNA expression analysis, and hash-based sequence similarity estimation (e.g. sourmash). I use Linux daily and am comfortable administering Linux servers and efficiently evaluating new tools.", 
-  "Reproducible research", "I can create fully scripted, self-contained, and version-controlled analysis workflows that generate HTML/PDF reports containing descriptions, code, statistical analyses, and publication-ready graphics.", 
-  "Molecular biology", "I have experience with high-throughput sequencing, extracting DNA from diverse sample types, quantifying DNA, running gels, conducting PCR, and culturing microorganisms.", 
-  "Communication", "I have published highly-cited manuscripts in respected journals, written extensive online documentation, and presented my work at many conferences to a diverse audience. As a maintainer of popular open-source software, I routinely help users of all levels of experience address issues.",
-  "Collaboration", "As someone who specializes in computational techniques, I often collaborate with researchers with domain-specific expertise. My broad knowledge of software and statistical techniques allows me to identify suitable methods for a particular research question, create informative visualizations, and quickly adapt fully scripted analyses to feedback from collaborators.",
-  "Teaching/Mentoring", "I have experience teaching people of all ages a variety of subjects and have created physical and online educational resources. I have developed materials for, organized, and run several paid full day workshops at scientific conferences. I have also mentored many undergraduate research assistants working under my supervision.",
-  "Web design", "I have created and maintained websites and managed web servers.", 
-  "2D/3D graphics", "I can effectively create and edit raster graphics (Gimp), vector graphics (Inkscape), and 3D models (Blender, Meshroom, Freecad). I am also experienced in advanced digital photography techniques, including photogrammetry, focus stacking, and the creation of HDRIs.", 
-  "Field research", "I have planned, led, and helped conduct field research in natural and agricultural settings.", 
-) %>%
-  detailed_entries(when = Type, what = Desc, with = NA_character_, where = NA_character_)
-```
-
-
-# Mentorship
-
-```{r}
-tribble(
-  ~Year, ~Desc, ~ Type,
-  "2025-current", "Claire Worthy", "Undergraduate",
-  "2023-2024", "Marina Witherell", "Undergraduate",
-  "2022-2023", "Mireia Roig-Paul", "Undergraduate",
-  "2022-2023", "Hung Phan", "Undergraduate",
-) %>%
-  arrange(!endsWith(as.character(Year), 'current'), desc(sub(Year, pattern = '([0-9]+-)?(.+)', replacement = '\\2'))) %>%
-  brief_entries(when = Year, what = Desc, with = Type)
-```
 
 
 # Service
