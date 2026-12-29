@@ -208,6 +208,21 @@ tribble(
 ```
 
 
+# Mentorship
+
+```{r}
+tribble(
+  ~Year, ~Desc, ~ Type,
+  "2025-current", "Claire Worthy", "Undergraduate",
+  "2023-2024", "Marina Witherell", "Undergraduate",
+  "2022-2023", "Mireia Roig-Paul", "Undergraduate",
+  "2022-2023", "Hung Phan", "Undergraduate",
+) %>%
+  arrange(!endsWith(as.character(Year), 'current'), desc(sub(Year, pattern = '([0-9]+-)?(.+)', replacement = '\\2'))) %>%
+  brief_entries(when = Year, what = Desc, with = Type)
+```
+
+
 # Service
 
 ```{r}
